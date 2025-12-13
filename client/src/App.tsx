@@ -4,13 +4,22 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import { LandingPage } from "@/pages/Landing";
+import { Dashboard } from "@/pages/Dashboard";
+import { BookingPage } from "@/pages/Booking";
+import { ServicesPage } from "@/pages/Services";
+import { Navigation } from "@/components/Navigation";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/">
+        <Navigation />
+        <LandingPage />
+      </Route>
+      <Route path="/dashboard" component={Dashboard} />
+      <Route path="/services" component={ServicesPage} />
+      <Route path="/book/:user" component={BookingPage} />
       <Route component={NotFound} />
     </Switch>
   );
