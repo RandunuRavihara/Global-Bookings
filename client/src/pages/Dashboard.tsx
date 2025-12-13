@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Calendar } from "@/components/ui/calendar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { DollarSign, Users, Clock, ArrowUpRight, Plus, MoreHorizontal } from "lucide-react";
+import { DollarSign, Users, Clock, ArrowUpRight, Plus, MoreHorizontal, UserCircle } from "lucide-react";
 import { useState } from "react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Link } from "wouter";
@@ -41,6 +41,11 @@ export function Dashboard() {
             <Link href="/services">
               <Button variant="ghost" className="w-full justify-start">Services</Button>
             </Link>
+            <Link href="/profile-builder">
+              <Button variant="ghost" className="w-full justify-start gap-2">
+                <UserCircle className="h-4 w-4" /> Page Builder
+              </Button>
+            </Link>
             <Button variant="ghost" className="w-full justify-start">Settings</Button>
           </div>
           <div className="p-4 border-t">
@@ -68,6 +73,22 @@ export function Dashboard() {
           </header>
 
           <div className="p-6 space-y-8">
+            {/* Promo for Profile Builder */}
+            <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 flex items-center justify-between">
+              <div>
+                <h3 className="font-bold text-lg text-primary">Your Booking Page is Live</h3>
+                <p className="text-sm text-muted-foreground">Customize your "Resume Ad" page to attract more high-value clients.</p>
+              </div>
+              <div className="flex gap-3">
+                <Link href="/p/johndoe">
+                   <Button variant="outline">View Page</Button>
+                </Link>
+                <Link href="/profile-builder">
+                   <Button>Edit Page</Button>
+                </Link>
+              </div>
+            </div>
+
             {/* Stats Grid */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {stats.map((stat, i) => (

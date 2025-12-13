@@ -8,6 +8,8 @@ import { LandingPage } from "@/pages/Landing";
 import { Dashboard } from "@/pages/Dashboard";
 import { BookingPage } from "@/pages/Booking";
 import { ServicesPage } from "@/pages/Services";
+import { ProfileBuilder } from "@/pages/ProfileBuilder";
+import { PublicProfile } from "@/pages/PublicProfile";
 import { Navigation } from "@/components/Navigation";
 
 function Router() {
@@ -19,6 +21,8 @@ function Router() {
       </Route>
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/services" component={ServicesPage} />
+      <Route path="/profile-builder" component={ProfileBuilder} />
+      <Route path="/p/:username" component={PublicProfile} />
       <Route path="/book/:user" component={BookingPage} />
       <Route component={NotFound} />
     </Switch>
