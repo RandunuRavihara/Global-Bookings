@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{AdvertisementController, AvailabilityController, BookingController, CvProfileController, PaymentController, ServiceController, SubscriptionController, UserProfileController};
+use App\Http\Controllers\{AdminController, AdvertisementController, AvailabilityController, BookingController, ClientPortalController, CvProfileController, PaymentController, ReviewController, SearchController, ServiceController, SubscriptionController, UserProfileController};
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,8 +20,23 @@ RateLimiter::for('api', function (Request $request) {
 
 Route::get('/', fn () => Inertia::render('Landing'))->name('landing');
 
+// Search & Discovery (public)
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('/api/search', [SearchController::class, 'search']);
+
 // Pricing page (public)
 Route::get('/pricing', [SubscriptionController::class, 'index'])->name('pricing');
+
+// Client Portal (public - email-based authentication)
+Route::get('/my-bookings', [ClientPortalController::class, 'index'])->name('client.portal');
+Route::post('/api/client/lookup', [ClientPortalController::class, 'lookup']);
+Route::post('/api/client/bookings/{booking}/cancel', [ClientPortalController::class, 'cancel']);
+Route::post('/api/client/bookings/{booking}/reschedule', [ClientPortalController::class, 'reschedule']);
+
+// Reviews (public)
+Route::get('/api/reviews/provider/{providerId}', [ReviewController::class, 'forProvider']);
+Route::get('/api/reviews/service/{serviceId}', [ReviewController::class, 'forService']);
+Route::post('/api/reviews', [ReviewController::class, 'store']);
 
 // Public advertisements API
 Route::get('/api/ads', [AdvertisementController::class, 'getActiveAds']);
@@ -135,6 +150,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/{advertisement}', [AdvertisementController::class, 'destroy'])->name('ads.destroy');
         Route::get('/{advertisement}/stats', [AdvertisementController::class, 'stats'])->name('ads.stats');
     });
+});
+
+// Admin Routes
+Route::middleware(['auth', 'verified', \App\Http\Middleware\EnsureIsAdmin::class])->prefix('admin')->group(function () {
+    Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/api/users', [AdminController::class, 'users'])->name('admin.users');
+    Route::post('/api/users/{user}/toggle-admin', [AdminController::class, 'toggleAdmin'])->name('admin.toggle-admin');
+    Route::post('/api/users/{user}/toggle-active', [AdminController::class, 'toggleActive'])->name('admin.toggle-active');
+    Route::get('/api/bookings', [AdminController::class, 'bookings'])->name('admin.bookings');
 });
 
 require __DIR__.'/auth.php';

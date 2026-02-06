@@ -1,0 +1,24 @@
+{
+    "connector": {
+        "name": "local"
+    },
+    "hints": {
+        "typescript-config/is-valid": "off",
+        "typescript-config/strict": "off",
+        "typescript-config/consistent-casing": "off",
+        "compat-api/css": "off",
+        "compat-api/html": "off",
+        "axe/language": "off",
+        "axe/name-role-value": "off"
+    },
+    "ignoredUrls": [
+        {
+            "domain": ".*node_modules.*",
+            "hints": ["*"]
+        },
+        {
+            "domain": ".*vendor.*",
+            "hints": ["*"]
+        }
+    ]
+}

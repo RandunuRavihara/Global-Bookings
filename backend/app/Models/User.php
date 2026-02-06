@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -56,6 +57,10 @@ class User extends Authenticatable
         'subscription_tier',
         'cv_visible_until',
         'show_ads',
+        // Admin & metadata
+        'is_admin',
+        'metadata',
+        'locale',
     ];
 
     /**
@@ -89,6 +94,8 @@ class User extends Authenticatable
             'cv_completed' => 'boolean',
             'cv_visible_until' => 'datetime',
             'show_ads' => 'boolean',
+            'is_admin' => 'boolean',
+            'metadata' => 'array',
         ];
     }
 
@@ -211,5 +218,68 @@ class User extends Authenticatable
         
         $this->cv_visible_until = $baseDate->addMonths($months);
         $this->save();
+    }
+
+    // --- Reviews ---
+    public function reviews()
+    {
+        return $this->hasMany(Review::class, 'provider_id');
+    }
+
+    public function getAverageRatingAttribute(): ?float
+    {
+        $avg = $this->reviews()->visible()->avg('rating');
+        return $avg ? round($avg, 1) : null;
+    }
+
+    public function getReviewCountAttribute(): int
+    {
+        return $this->reviews()->visible()->count();
+    }
+
+    // --- Analytics ---
+    public function getMonthlyRevenue(): int
+    {
+        return (int) $this->bookings()
+            ->whereBetween('booking_date', [now()->startOfMonth(), now()->endOfMonth()])
+            ->where('payment_status', 'paid')
+            ->sum('amount');
+    }
+
+    public function getTotalRevenue(): int
+    {
+        return (int) $this->bookings()
+            ->where('payment_status', 'paid')
+            ->sum('amount');
+    }
+
+    public function getBookingStats(): array
+    {
+        $bookings = $this->bookings();
+        return [
+            'total' => $bookings->count(),
+            'confirmed' => (clone $bookings)->where('status', 'confirmed')->count(),
+            'pending' => (clone $bookings)->where('status', 'pending')->count(),
+            'cancelled' => (clone $bookings)->where('status', 'cancelled')->count(),
+            'completed' => (clone $bookings)->where('status', 'completed')->count(),
+            'monthly_revenue' => $this->getMonthlyRevenue(),
+            'total_revenue' => $this->getTotalRevenue(),
+        ];
+    }
+
+    // --- Search Scope ---
+    public function scopeSearch($query, string $term)
+    {
+        return $query->where(function ($q) use ($term) {
+            $q->where('name', 'like', "%{$term}%")
+              ->orWhere('username', 'like', "%{$term}%")
+              ->orWhere('headline', 'like', "%{$term}%")
+              ->orWhere('bio', 'like', "%{$term}%");
+        });
+    }
+
+    public function isAdmin(): bool
+    {
+        return (bool) $this->is_admin;
     }
 }
