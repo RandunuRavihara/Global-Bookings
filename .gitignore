@@ -1,6 +1,42 @@
-node_modules
-dist
+*.log
 .DS_Store
-server/public
-vite.config.ts.*
-*.tar.gz
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+
+# Ignore node_modules and vendor everywhere
+node_modules/
+vendor/
+
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Frontend build output
+Frontend/node_modules/
+
+# Backend vendor & build
+backend/vendor/
+backend/public/build/
+backend/public/hot
+backend/public/storage
+backend/storage/*.key
+backend/storage/pail
+
+# Lock files (optional - uncomment if you want to track them)
+# package-lock.json
+# composer.lock

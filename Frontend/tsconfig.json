@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "jsx": "react-jsx",
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noEmit": true,
+    "baseUrl": "../backend",
+    "paths": {
+      "@/*": ["resources/js/*"]
+    }
+  },
+  "include": [
+    "../backend/resources/**/*.ts",
+    "../backend/resources/**/*.tsx",
+    "../backend/resources/**/*.js",
+    "../backend/resources/**/*.jsx"
+  ],
+  "exclude": [
+    "./node_modules",
+    "../backend/vendor",
+    "../backend/public/build",
+    "../backend/storage",
+    "../backend/bootstrap/cache"
+  ]
+}
